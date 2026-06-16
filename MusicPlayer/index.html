@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPlayer - Premium Music Experience</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow bg-glow-1"></div>
+    <div class="background-glow bg-glow-2"></div>
+    
+    <div class="player-container">
+        <!-- Main Music Player Card -->
+        <main class="player-card">
+            <!-- Header Controls -->
+            <header class="player-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <h1>AURAPLAYER</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="search-toggle-btn" class="icon-btn" title="Search Songs">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                    <button id="playlist-toggle-btn" class="icon-btn active" title="Toggle Playlist">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Search Area (Hidden by default, toggled via JS) -->
+            <div id="search-container" class="search-container hidden">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Search track or artist...">
+                    <button id="search-clear-btn" class="clear-btn">&times;</button>
+                </div>
+            </div>
+
+            <!-- Active Track Display Area -->
+            <section class="active-track-section">
+                <!-- Glowing Rotating Vinyl Album Art -->
+                <div class="album-art-wrapper">
+                    <div id="album-art" class="album-art">
+                        <img id="track-art" src="assets/retro_wave.png" alt="Album Art">
+                        <div class="vinyl-center"></div>
+                    </div>
+                </div>
+
+                <!-- Track Meta Info -->
+                <div class="track-meta">
+                    <div class="track-title-container">
+                        <h2 id="track-title">Retro Wave</h2>
+                    </div>
+                    <p id="track-artist">SoundHelix Artist</p>
+                </div>
+
+                <!-- Animated Equalizer Visualizer -->
+                <div id="equalizer" class="equalizer">
+                    <span class="eq-bar eq-bar-1"></span>
+                    <span class="eq-bar eq-bar-2"></span>
+                    <span class="eq-bar eq-bar-3"></span>
+                    <span class="eq-bar eq-bar-4"></span>
+                    <span class="eq-bar eq-bar-5"></span>
+                    <span class="eq-bar eq-bar-6"></span>
+                    <span class="eq-bar eq-bar-7"></span>
+                    <span class="eq-bar eq-bar-8"></span>
+                </div>
+            </section>
+
+            <!-- Progress Bar and Time Counters -->
+            <section class="progress-section">
+                <div class="time-display">
+                    <span id="current-time">0:00</span>
+                    <span id="total-duration">0:00</span>
+                </div>
+                <div class="progress-bar-container">
+                    <input type="range" id="progress-slider" min="0" max="100" value="0" step="0.1">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- Playback Controls -->
+            <section class="controls-section">
+                <button id="shuffle-btn" class="control-btn mini-btn" title="Shuffle">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                </button>
+                
+                <button id="prev-btn" class="control-btn medium-btn" title="Previous Track">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="19,20 9,12 19,4"></polygon><rect x="5" y="4" width="2" height="16"></rect></svg>
+                </button>
+                
+                <button id="play-btn" class="control-btn large-btn" title="Play">
+                    <!-- Play icon -->
+                    <svg id="play-icon" class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg>
+                    <!-- Pause icon (hidden by default) -->
+                    <svg id="pause-icon" class="icon hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+                
+                <button id="next-btn" class="control-btn medium-btn" title="Next Track">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,4 15,12 5,20"></polygon><rect x="17" y="4" width="2" height="16"></rect></svg>
+                </button>
+                
+                <button id="repeat-btn" class="control-btn mini-btn" title="Repeat">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                </button>
+            </section>
+
+            <!-- Volume Slider & Mute -->
+            <section class="volume-section">
+                <button id="volume-btn" class="icon-btn" title="Mute/Unmute">
+                    <!-- Volume High Icon -->
+                    <svg id="volume-high-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <!-- Volume Mute Icon (hidden) -->
+                    <svg id="volume-mute-icon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                </button>
+                <div class="volume-slider-container">
+                    <input type="range" id="volume-slider" min="0" max="1" value="0.7" step="0.01">
+                    <div id="volume-fill" class="volume-fill"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Playlist Panel (Sliding Sidebar or Side Card) -->
+        <aside id="playlist-panel" class="playlist-panel">
+            <header class="playlist-header">
+                <h2>Play Queue</h2>
+                <span id="track-count" class="track-count">4 Tracks</span>
+            </header>
+            <div id="playlist-list" class="playlist-list">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Hidden native audio element -->
+    <audio id="audio-player" preload="auto"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
